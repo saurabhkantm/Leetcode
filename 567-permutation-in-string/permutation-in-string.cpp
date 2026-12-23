@@ -1,35 +1,27 @@
 class Solution {
 public:
     bool checkInclusion(string s1, string s2) {
-        vector<int>freq1(26,0);
-        for(int i=0;i<s1.length();i++){
-            freq1[s1[i]-'a']++;
+        int m=s1.size();
+        int n=s2.size();
+        if(m>n)
+            return false;
+        vector<int>f1(26,0);
+        vector<int>f2(26,0);
+        for(int i=0;i<m;i++){
+            f1[s1[i]-'a']++;
+            f2[s2[i]-'a']++;
         }
-        vector<int>freq2(26,0);
-        int l = 0;
-        int r = 0;
-        int n = s2.length();
-        while(r<n){
-            freq2[s2[r]-'a']++;
-            if(r-l+1>s1.length()){
-                freq2[s2[l]-'a']--;
-                l++;
-            }
-            if(r-l+1==s1.length()){
-                bool isValid = true;
-                
-                for(int i=0;i<26;i++){
-                    if(freq1[i]!=freq2[i]){
-                        isValid = false;
-                        break;
-                    }
-                }
-                if(isValid){
-                    return true;
-                }
-            }
-            r++;
-        }
-        return false;
+    if(f1==f2)
+        return true;
+   //slide the window 
+  for(int i=m;i<n;i++){
+    f2[s2[i]-'a']++;
+    //removing outgoing char.
+    f2[s2[i-m]-'a']--;
+   if(f1==f2)
+    return true;
+  }
+   return false;
     }
-};
+  };
+
